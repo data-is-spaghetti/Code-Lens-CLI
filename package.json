@@ -1,0 +1,44 @@
+{
+  "name": "codelens-cli",
+  "version": "0.1.0",
+  "description": "Multi-agent LLM code review tool. A context agent builds RAG embeddings over your codebase and feeds a review agent that reasons over git diffs, streaming its review token-by-token.",
+  "type": "module",
+  "bin": {
+    "codelens": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "llm",
+    "code-review",
+    "rag",
+    "multi-agent",
+    "cli",
+    "ollama",
+    "gemini",
+    "mistral"
+  ],
+  "author": "Manpreet",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "express": "^4.19.2",
+    "picocolors": "^1.0.1",
+    "simple-git": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.14.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0"
+  }
+}

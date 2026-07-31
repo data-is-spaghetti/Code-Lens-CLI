@@ -1,0 +1,35 @@
+{
+  "provider": "ollama",
+  "fallbackProvider": "mistral",
+  "providers": {
+    "ollama": {
+      "model": "llama3.1",
+      "embedModel": "nomic-embed-text",
+      "baseUrl": "http://localhost:11434"
+    },
+    "gemini": {
+      "model": "gemini-1.5-flash",
+      "embedModel": "text-embedding-004",
+      "apiKeyEnv": "GEMINI_API_KEY"
+    },
+    "mistral": {
+      "model": "mistral-small-latest",
+      "embedModel": "mistral-embed",
+      "apiKeyEnv": "MISTRAL_API_KEY"
+    }
+  },
+  "rag": {
+    "chunkSize": 1200,
+    "chunkOverlap": 200,
+    "topK": 6,
+    "include": [".ts", ".tsx", ".js", ".jsx", ".py", ".go", ".java", ".rs"],
+    "exclude": ["node_modules", "dist", ".git", "build", "coverage"]
+  },
+  "retry": {
+    "maxAttempts": 3,
+    "baseDelayMs": 500
+  },
+  "server": {
+    "port": 4000
+  }
+}
