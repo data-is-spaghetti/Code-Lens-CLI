@@ -1,18 +1,28 @@
 {
-  "name": "codelens-cli",
-  "version": "0.1.0",
+  "name": "@thefireflysparkle/codelens-cli",
+   "version": "0.1.1",
   "description": "Multi-agent LLM code review tool. A context agent builds RAG embeddings over your codebase and feeds a review agent that reasons over git diffs, streaming its review token-by-token.",
   "type": "module",
   "bin": {
-    "codelens": "./dist/index.js"
+    "codelens": "dist/index.js"
   },
   "main": "./dist/index.js",
+  "files": ["dist"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thefireflysparkle/codelens-cli.git"
+  },
+  "homepage": "https://github.com/thefireflysparkle/codelens-cli#readme",
+  "bugs": {
+    "url": "https://github.com/thefireflysparkle/codelens-cli/issues"
+  },
   "scripts": {
     "build": "tsc",
     "dev": "tsx src/index.ts",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [
     "llm",
